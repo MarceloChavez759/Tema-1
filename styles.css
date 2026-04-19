@@ -1,0 +1,221 @@
+:root {
+    --black: #000000;
+    --dark-gray: #333333;
+    --medium-gray: #777777;
+    --light-gray: #f4f4f4;
+    --border-color: #dddddd;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--light-gray);
+    color: var(--black);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Estilo de la Factura */
+.factura-box {
+    max-width: 850px;
+    margin: 20px auto;
+    background: var(--white);
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.factura-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.empresa-nombre {
+    font-size: 24px;
+    margin: 0;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.invoice-badge {
+    background: var(--black);
+    color: var(--white);
+    padding: 5px 15px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.divider {
+    border: 0;
+    border-top: 2px solid var(--black);
+    margin: 20px 0;
+}
+
+/* Inputs Estilizados */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.input-row {
+    display: flex;
+    gap: 20px;
+}
+
+.flex-1 { flex: 1; }
+.flex-2 { flex: 2; }
+
+label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--medium-gray);
+    margin-bottom: 4px;
+}
+
+input {
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--border-color);
+    padding: 8px 0;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-bottom: 1px solid var(--black);
+}
+
+/* Tabla de Productos */
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.tabla-productos th {
+    background-color: var(--black);
+    color: var(--white);
+    text-align: left;
+    padding: 10px;
+    font-size: 13px;
+}
+
+.tabla-productos td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Totales */
+.factura-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.totales-container {
+    width: 250px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.grand-total {
+    border-top: 2px solid var(--black);
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-add {
+    background: var(--light-gray);
+    color: var(--dark-gray);
+    margin-top: 15px;
+}
+
+.btn-add:hover {
+    background: var(--border-color);
+}
+
+.btn-print {
+    background: var(--black);
+    color: var(--white);
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.btn-remove {
+    background: transparent;
+    color: #cc0000;
+    font-size: 18px;
+}
+
+/* Estilo para el nuevo botón de eliminar con texto */
+.btn-danger {
+    background-color: var(--dark-gray); /* Mantenemos la escala de grises */
+    color: var(--white);
+    border: none;
+    padding: 5px 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #000000;
+}
+
+/* Ajuste para que la columna de acción no sea tan estrecha */
+.tabla-productos th:last-child, 
+.tabla-productos td:last-child {
+    text-align: center;
+    width: 100px; /* Le damos un poco más de espacio para la palabra */
+}
+
+/* Lógica de Impresión */
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .factura-box {
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    input {
+        border: none !important;
+    }
+}

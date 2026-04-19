@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container no-print">
+        <header>
+            <h1>Generador de Facturas</h1>
+            <p>Complete los datos para generar el documento legal.</p>
+        </header>
+    </div>
+
+    <main id="factura" class="factura-box">
+        <div class="factura-header">
+            <div class="empresa-info">
+                <h2 class="empresa-nombre">SOLUCIONES TECH S.A.</h2>
+                <p>RUC: 80012345-6</p>
+                <p>Villarrica, Guairá - Paraguay</p>
+                <p>Email: marce@empresa.com.py</p>
+            </div>
+            <div class="factura-meta">
+                <div class="invoice-badge">FACTURA</div>
+                <p><strong>Nro:</strong> <span id="nro-factura">001-001-000001</span></p>
+                <div class="input-group">
+                    <label>Fecha:</label>
+                    <input type="date" id="fecha-emision" required>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <section class="cliente-section">
+            <div class="input-row">
+                <div class="input-group flex-2">
+                    <label>Cliente:</label>
+                    <input type="text" id="cliente-nombre" placeholder="Nombre completo o Razón Social" required>
+                </div>
+                <div class="input-group flex-1">
+                    <label>RUC / CI:</label>
+                    <input type="text" id="cliente-ruc" placeholder="Ej: 4567890-1" required>
+                </div>
+            </div>
+        </section>
+
+        <table class="tabla-productos">
+            <thead>
+                <tr>
+                    <th width="40%">Descripción</th>
+                    <th width="15%">Cantidad</th>
+                    <th width="20%">Precio Unit.</th>
+                    <th width="20%">Subtotal</th>
+                    <th width="5%" class="no-print"></th>
+                </tr>
+            </thead>
+            <tbody id="detalle-productos">
+                </tbody>
+        </table>
+
+        <div class="actions no-print">
+            <button type="button" onclick="agregarFila()" class="btn btn-add">+ Agregar Producto</button>
+        </div>
+
+        <footer class="factura-footer">
+            <div class="totales-container">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span id="res-subtotal">0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>IVA (10%):</span>
+                    <span id="res-iva">0.00</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>TOTAL FINAL:</span>
+                    <span id="res-total">0.00</span>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <div class="container no-print footer-btns">
+        <button onclick="imprimirFactura()" class="btn btn-print">Imprimir / Guardar PDF</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
